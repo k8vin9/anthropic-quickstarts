@@ -14,7 +14,7 @@ on:
       - computer-use-demo/**
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     permissions:
       contents: read
       packages: write
@@ -94,7 +94,7 @@ jobs:
           cache-from: type=gha,scope=computer-use-${{ matrix.platform }}
           cache-to: type=gha,mode=max,scope=computer-use-${{ matrix.platform }}
   merge:
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     needs:
       - build
     permissions:
